@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GUINCHO JS - Curitiba 24 Horas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#dce2f3",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-background": "#1c1b1b",
+                    "on-secondary-fixed": "#151c27",
+                    "error": "#ba1a1a",
+                    "background": "#fdf8f8",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#c9c6c3",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#191917",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "secondary": "#585f6c",
+                    "primary": "#181919",
+                    "surface-tint": "#5f5e5e",
+                    "surface-dim": "#ddd9d8",
+                    "primary-container": "#2d2d2d",
+                    "surface": "#fdf8f8",
+                    "inverse-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#484644",
+                    "inverse-primary": "#c8c6c6",
+                    "outline-variant": "#c4c7c7",
+                    "surface-variant": "#e5e2e1",
+                    "outline": "#747878",
+                    "surface-container": "#f1edec",
+                    "on-surface-variant": "#444748",
+                    "surface-bright": "#fdf8f8",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#1c1b1a",
+                    "surface-container-low": "#f7f3f2",
+                    "inverse-on-surface": "#f4f0ef",
+                    "on-secondary-container": "#5e6572",
+                    "on-surface": "#1c1b1b",
+                    "on-primary-container": "#959494",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#e6e2de",
+                    "on-tertiary-container": "#979491",
+                    "primary-fixed": "#e4e2e1",
+                    "secondary-fixed": "#dce2f3",
+                    "on-primary-fixed": "#1b1c1c",
+                    "tertiary-container": "#2e2d2b",
+                    "surface-container-high": "#ebe7e7",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#404754",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c6",
+                    "on-primary-fixed-variant": "#474747"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "block-gap": "2px",
+                    "section-padding": "80px",
+                    "gutter": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display-2xl": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-2xl": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px currentColor;
+            -webkit-text-fill-color: transparent;
+        }
+        .stitched-grid {
+            display: grid;
+            gap: 2px;
+            background-color: #181919;
+        }
+        .stitched-grid > * {
+            background-color: #fdf8f8;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center w-full px-gutter py-4 sticky top-0 z-50 bg-surface dark:bg-on-background border-b-2 border-primary dark:border-primary-fixed">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-display-lg-mobile md:text-display-lg font-black tracking-tighter text-primary dark:text-primary-fixed">GUINCHO JS</span>
+</div>
+<div class="flex items-center gap-gutter">
+<a class="hidden md:flex items-center gap-2 text-primary font-bold hover:text-secondary transition-colors" href="tel:41996398991">
+<span class="material-symbols-outlined" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="font-label-bold text-label-bold">(41) 99639-8991</span>
+</a>
+<button class="bg-primary-container text-white px-6 py-3 font-label-bold text-label-bold uppercase tracking-widest hover:bg-primary transition-all active:scale-95">
+                CHAMAR AGORA
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col md:flex-row border-b-2 border-primary overflow-hidden">
+<div class="w-full md:w-1/2 p-gutter md:p-20 flex flex-col justify-center bg-white z-10">
+<h1 class="font-display-2xl text-display-lg-mobile md:text-display-2xl font-black uppercase leading-none mb-8 tracking-tighter">
+                    PROFISSIONALISMO <br/>
+<span class="text-stroke text-primary">EM CADA</span> <br/>
+                    DETALHE
+                </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-md mb-10 border-l-4 border-primary pl-6">
+                    Serviço de guincho 24h especializado em Curitiba e região metropolitana. Atendimento imediato, frota moderna e segurança total para seu veículo.
+                </p>
+<div class="flex flex-wrap gap-block-gap">
+<div class="bg-primary-container p-4 text-white flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-bold">CHEGADA EM 30 MIN</span>
+</div>
+<div class="bg-surface-container-highest p-4 text-primary flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-bold">SEGURO TOTAL</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 relative h-[400px] md:h-auto bg-primary">
+<img alt="Guincho profissional plataforma em ambiente urbano moderno" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEGgbVExM9sJnxtEEPdowQlzFRsTOT8c0wwlugG17FiQSPQjwp4e6E8HtEy1OGc7u7qQGDW_wRifbGgx4RxfPM22aJPnLYVtdP3IE8-WdhgB_CrHX39PoZygBGaJTwkJKkEZ55Oicj8g6CbrOTnZBwftutNwDF6s8abiKkdYT8bHXqcIm0-IB0_6NkgCvwuc9aQW1YXC05LCNPNakQTKtXvcwz5527wHsqx7AUAkopoqVrVoK27IDWvrYNUsomxspPC4VfUYcFJoYp"/>
+<div class="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent hidden md:block"></div>
+<div class="absolute bottom-0 right-0 bg-primary-container p-8 text-white hidden md:block">
+<p class="font-display-lg text-display-lg font-black italic">24h</p>
+<p class="font-label-bold tracking-[0.2em] opacity-60">DISPONIBILIDADE</p>
+</div>
+</div>
+</section>
+<!-- Seção de Serviços: Layout Assimétrico -->
+<section class="py-section-padding px-gutter bg-surface">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row gap-gutter mb-20 items-end">
+<h2 class="font-display-lg text-display-lg font-black uppercase leading-none flex-1">
+                        SOLUÇÕES DE <br/> RESGATE
+                    </h2>
+<div class="w-full md:w-1/3 h-0.5 bg-primary mb-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-block-gap bg-primary border-2 border-primary">
+<!-- Auto -->
+<div class="md:col-span-7 bg-white p-12 hover:bg-primary-container hover:text-white transition-all group">
+<span class="font-display-lg text-display-lg font-black opacity-10 group-hover:opacity-30 mb-4 block">01</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4 tracking-tighter">Automóveis Leves</h3>
+<p class="font-body-md text-body-md opacity-70 group-hover:opacity-100">Transporte seguro para carros nacionais e importados com plataforma hidráulica de última geração.</p>
+<div class="mt-8 flex items-center gap-2 font-label-bold border-b border-current w-fit pb-1">
+                            SOLICITAR <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Moto -->
+<div class="md:col-span-5 bg-surface-container p-12 hover:bg-primary-container hover:text-white transition-all group">
+<span class="font-display-lg text-display-lg font-black opacity-10 group-hover:opacity-30 mb-4 block">02</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4 tracking-tighter">Motocicletas</h3>
+<p class="font-body-md text-body-md opacity-70 group-hover:opacity-100">Equipamento específico para fixação e transporte de motos de todas as cilindradas.</p>
+<div class="mt-8 flex items-center gap-2 font-label-bold border-b border-current w-fit pb-1">
+                            SOLICITAR <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Pesados -->
+<div class="md:col-span-12 bg-primary-container text-white p-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="max-w-xl">
+<span class="font-display-lg text-display-lg font-black opacity-30 mb-4 block">03</span>
+<h3 class="font-headline-md text-headline-md uppercase mb-4 tracking-tighter">Veículos Pesados e Máquinas</h3>
+<p class="font-body-md text-body-md opacity-80">Capacidade técnica para remoção de utilitários, vans e maquinário leve com precisão e agilidade.</p>
+</div>
+<div class="shrink-0">
+<button class="bg-white text-primary px-10 py-5 font-black uppercase tracking-widest hover:bg-secondary-fixed transition-colors">
+                                CONSULTAR PESADOS
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Seção Visual: Qualidade Comprovada -->
+<section class="grid grid-cols-1 md:grid-cols-2 bg-primary">
+<div class="relative h-[500px] md:h-auto order-2 md:order-1">
+<img alt="Técnico de guincho profissional sorrindo dentro da cabine do veículo de resgate" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAwybZ9nOSLPQ22sr4rgxgP8ygGpWIGTGUdnwpQUqH-6XgP6JWUEs2Hciu-0BJjAomitnaWQVEu6lZ6dKugVtTRTCSEaO0Ugft7UG2c6jOdPQxBeZmQ1k3bHIHhRHWjUOcn3ORjUjrmR9f0zM61qccKqdXONt8RjbLegMqG_lVIzXydzaQsz5dlQc4wY4vqIBkjL4sb3N_lrejDgHWvuxl_IcrDnq75yuKT9qp_ncVojxCXrKiWWYSxiQr97jKLW8CU7HXowbcR-38"/>
+<div class="absolute inset-0 bg-primary-container/20 mix-blend-multiply"></div>
+</div>
+<div class="p-gutter md:p-24 flex flex-col justify-center text-white order-1 md:order-2">
+<div class="inline-block bg-white text-primary font-label-bold px-4 py-1 mb-8 w-fit uppercase">
+                    Equipe Certificada
+                </div>
+<h2 class="font-display-lg text-display-lg md:text-display-2xl font-black uppercase leading-none mb-8 tracking-tighter">
+                    QUALIDADE <br/> COMPROVADA
+                </h2>
+<p class="font-body-lg text-body-lg opacity-80 mb-12 max-w-md">
+                    Nossos técnicos passam por rigorosos treinamentos de segurança e manuseio de veículos, garantindo que seu patrimônio chegue ao destino sem um único arranhão.
+                </p>
+<div class="grid grid-cols-2 gap-8 border-t border-white/20 pt-12">
+<div>
+<p class="font-display-lg text-display-lg font-black">15+</p>
+<p class="font-label-bold opacity-60">ANOS DE MERCADO</p>
+</div>
+<div>
+<p class="font-display-lg text-display-lg font-black">10k</p>
+<p class="font-label-bold opacity-60">RESGATES REALIZADOS</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action / Localização -->
+<section class="py-section-padding px-gutter bg-white overflow-hidden relative">
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="bg-primary-container p-12 md:p-24 flex flex-col items-center text-center text-white border-2 border-primary">
+<h2 class="font-display-lg text-display-lg md:text-display-2xl font-black uppercase mb-6 tracking-tighter">
+                        PRECISA DE AJUDA AGORA?
+                    </h2>
+<p class="font-body-lg text-body-lg opacity-70 mb-12 max-w-2xl">
+                        Estamos prontos para atender você em qualquer ponto de Curitiba, Pinhais, São José dos Pinhais, Colombo e região.
+                    </p>
+<a class="bg-white text-primary px-12 py-6 font-black text-headline-md uppercase flex items-center gap-4 hover:scale-105 transition-transform" href="https://wa.me/5541996398991" target="_blank">
+<span class="material-symbols-outlined scale-150" data-icon="chat">chat</span>
+                        CHAMAR NO WHATSAPP
+                    </a>
+<div class="mt-8 font-label-bold tracking-[0.3em] opacity-40">
+                        (41) 99639-8991
+                    </div>
+</div>
+</div>
+<!-- Grafismo de fundo -->
+<div class="absolute top-1/2 left-0 w-full h-1/2 bg-surface-container -z-0"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-gutter py-section-padding flex flex-col md:flex-row justify-between items-center gap-block-gap bg-primary text-on-primary border-t-2 border-primary">
+<div class="flex flex-col gap-4 items-center md:items-start">
+<span class="font-headline-md text-headline-md font-black text-on-primary">GUINCHO JS</span>
+<p class="font-body-md text-body-md opacity-60 text-center md:text-left max-w-xs">
+                © 2024 GUINCHO JS CURITIBA - SERVIÇO 24 HORAS. <br/>
+                Rápido, Seguro, Profissional.
+            </p>
+</div>
+<div class="flex flex-col items-center md:items-end gap-6">
+<nav class="flex gap-8">
+<a class="text-on-primary underline font-body-md hover:text-secondary-fixed transition-colors" href="#">Início</a>
+<a class="text-on-primary/80 font-body-md hover:text-secondary-fixed transition-colors" href="#">Serviços</a>
+<a class="text-on-primary/80 font-body-md hover:text-secondary-fixed transition-colors" href="#">Área de Atendimento</a>
+<a class="text-on-primary/80 font-body-md hover:text-secondary-fixed transition-colors" href="#">Contato</a>
+</nav>
+<div class="flex gap-4">
+<span class="font-label-bold text-white/40">Siga-nos:</span>
+<span class="material-symbols-outlined opacity-80 hover:opacity-100 cursor-pointer" data-icon="share">share</span>
+<span class="material-symbols-outlined opacity-80 hover:opacity-100 cursor-pointer" data-icon="location_on">location_on</span>
+</div>
+</div>
+</footer>
+<!-- Botão Flutuante (FAB) - Oculto em detalhes, visível na home -->
+<a class="fixed bottom-8 right-8 bg-primary-container text-white w-16 h-16 flex items-center justify-center rounded-full shadow-2xl z-[100] md:hidden" href="tel:41996398991">
+<span class="material-symbols-outlined scale-150" data-icon="phone_in_talk">phone_in_talk</span>
+</a>
+<script>
+        // Interação simples para hover nos blocos de serviço
+        document.querySelectorAll('.stitched-grid > div').forEach(block => {
+            block.addEventListener('mouseenter', () => {
+                block.style.zIndex = '10';
+            });
+            block.addEventListener('mouseleave', () => {
+                block.style.zIndex = '1';
+            });
+        });
+    </script>
+</body></html>
